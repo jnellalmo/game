@@ -1,0 +1,19 @@
+{
+    "name": "QuizQuest",
+    "short_name": "QuizQuest",
+    "description": "Educational quiz game with Normal Quiz and Battle Quiz modes.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#1E0745",
+    "theme_color": "#2B0B5E",
+    "icons": [
+        {
+            "src": "./assets/icons/quizquest-logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
+    

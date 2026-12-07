@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2B0B5E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>QuizQuest</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="app-container">
+
+    <!-- SIGN UP SCREEN -->
+    <section id="signupScreen" class="screen auth-screen active">
+        <div class="auth-shell">
+            <div class="brand-logo">
+                
+                <div class="brand-badge">
+                    <img src="./assets/icons/quizquest-logo.png" alt="QuizQuest Logo">
+                </div>
+
+                <span class="brand-name">QuizQuest</span>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                <button type="button" class="auth-tab active" data-auth-target="signupScreen" role="tab" aria-selected="true">Sign up</button>
+                <button type="button" class="auth-tab" data-auth-target="loginScreen" role="tab" aria-selected="false">Log in</button>
+            </div>
+
+            <div class="auth-header">
+                <h1>Join the quest.</h1>
+                <p class="subtitle">Create your account and start your streak.</p>
+            </div>
+
+            <div class="surface-card auth-card">
+                <form id="signupForm" novalidate>
+                    <label class="field-label" for="signupUsername">Create Username</label>
+                    <input
+                        type="text"
+                        id="signupUsername"
+                        class="text-input"
+                        placeholder="What should we call you?"
+                        minlength="3"
+                        maxlength="16"
+                        autocomplete="username"
+                        required
+                    >
+                    <p class="field-hint">3–16 characters (letters, numbers, underscores).</p>
+                    <p id="signupMessage" class="form-message" aria-live="polite"></p>
+                    <button type="submit" class="btn btn-primary full-width">Sign Up</button>
+                </form>
+            </div>
+
+            <p class="auth-footer">
+                Already have an account?
+                <button type="button" id="signupToLoginBtn" class="link-btn">Log in</button>
+            </p>
+        </div>
+    </section>
+
+    <!-- LOG IN SCREEN -->
+    <section id="loginScreen" class="screen auth-screen">
+        <div class="auth-shell">
+            <div class="brand-logo">
+                
+                <div class="brand-badge">
+                    <img src="./assets/icons/quizquest-logo.png" alt="QuizQuest Logo">
+                </div>
+
+                <span class="brand-name">QuizQuest</span>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                <button type="button" class="auth-tab" data-auth-target="signupScreen" role="tab" aria-selected="false">Sign up</button>
+                <button type="button" class="auth-tab active" data-auth-target="loginScreen" role="tab" aria-selected="true">Log in</button>
+            </div>
+
+            <div class="auth-header">
+                <h1>Welcome back!</h1>
+                <p class="subtitle">Ready for your next challenge?<br>Log in with your username.</p>
+            </div>
+
+            <div class="surface-card auth-card">
+                <form id="loginForm" novalidate>
+                    <label class="field-label" for="loginUsername">Username</label>
+                    <input
+                        type="text"
+                        id="loginUsername"
+                        class="text-input"
+                        placeholder="Enter Username"
+                        minlength="3"
+                        maxlength="16"
+                        autocomplete="username"
+                        required
+                    >
+                    <p id="loginMessage" class="form-message" aria-live="polite"></p>
+                    <button type="submit" class="btn btn-primary full-width">Log in</button>
+                </form>
+            </div>
+
+            <p class="auth-footer">
+                New to QuizQuest?
+                <button type="button" id="loginToSignupBtn" class="link-btn">Sign up</button>
+            </p>
+        </div>
+    </section>
+
+        <!-- HOME DASHBOARD -->
+    <section id="homeScreen" class="screen dashboard-screen">
+        <div class="page-shell">            
+            <header class="topbar">
+                <div class="brand-logo compact">
+                    <div class="brand-badge">
+                        <img src="./assets/icons/quizquest-logo.png" alt="QuizQuest Logo">
+                    </div>
+                    <span class="brand-name">QuizQuest</span>
+                </div>
+
+                <button type="button" id="settingsBtn" class="icon-circle-btn" aria-label="Open Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+                    </svg>
+                </button>
+            </header>
+
+
+            <button type="button" id="homeProfileBanner" class="profile-banner">
+                <div class="avatar-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <div class="profile-banner-text">
+                    <h1>Welcome back, <span id="homeUsername">Player</span>!</h1>
+                    <p id="homeLevelText">Level 1 · Curious explorer</p>
+                </div>
+                <span class="banner-chevron" aria-hidden="true">›</span>
+            </button>
+
+            <div class="section-row">
+                <h2>Explore categories</h2>
+                <span class="section-meta">6 topics</span>
+            </div>
+
+            <div class="category-grid">
+                <button type="button" class="category-card" data-category="Programming">
+                    <span class="cat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                            <line x1="14" y1="4" x2="10" y2="20"/>
+                        </svg>
+                    </span>
+                    <span class="cat-label">Programming</span>
+                </button>
+
+                <button type="button" class="category-card" data-category="Information Technology">
+                    <span class="cat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </span>
+                    <span class="cat-label">Information Technology</span>
+                </button>
+
+                <button type="button" class="category-card" data-category="Mathematics">
+                    <span class="cat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="6" y1="7" x2="10" y2="7"/>
+                            <line x1="8" y1="5" x2="8" y2="9"/>
+                            <line x1="14" y1="7" x2="18" y2="7"/>
+                            <line x1="6" y1="15" x2="10" y2="19"/>
+                            <line x1="10" y1="15" x2="6" y2="19"/>
+                            <line x1="14" y1="16" x2="18" y2="16"/>
+                            <line x1="14" y1="19" x2="18" y2="19"/>
+                        </svg>
+                    </span>
+                    <span class="cat-label">Mathematics</span>
+                </button>
+
+                <button type="button" class="category-card" data-category="Science">
+                    <span class="cat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 3h6"/>
+                            <path d="M10 3v5l-5.5 9.5A2 2 0 0 0 6.2 20h11.6a2 2 0 0 0 1.7-2.5L14 8V3"/>
+                            <line x1="7.5" y1="14" x2="16.5" y2="14"/>
+                        </svg>
+                    </span>
+                    <span class="cat-label">Science</span>
+                </button>
+
+                <button type="button" class="category-card" data-category="General Knowledge">
+                    <span class="cat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>
+                        </svg>
+                    </span>
+                    <span class="cat-label">General Knowledge</span>
+                </button>
+
+                <button type="button" class="category-card" data-category="English">
+                    <span class="cat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 6.5C2 5.4 2.9 4.5 4 4.5h5.5a2.5 2.5 0 0 1 2.5 2.5V20a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V6.5Z"/>
+                            <path d="M22 6.5C22 5.4 21.1 4.5 20 4.5h-5.5A2.5 2.5 0 0 0 12 7v13a2 2 0 0 1 2-2h6a2 2 0 0 0 2-2V6.5Z"/>
+                        </svg>
+                    </span>
+                    <span class="cat-label">English</span>
+                </button>
+            </div>
+
+            <div class="section-row scores-header">
+                <h2>Previous scores</h2>
+                <button type="button" id="viewAllHistoryBtn" class="text-link-muted">View all</button>
+            </div>
+
+            <div id="previousScores" class="history-list"></div>
+
+            <div class="play-cta-card">
+                <button type="button" id="playNowBtn" class="btn btn-primary full-width">
+                    <span>▶</span>
+                    <span>Play</span>
+                </button>
+                <p id="playHelperText" class="cta-caption">Pick a category. Put your knowledge to the test.</p>
+            </div>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Main navigation">
+            <button type="button" class="nav-item active" data-screen="homeScreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>Home</span>
+            </button>
+            
+            <button type="button" class="nav-item" data-screen="leaderboardScreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                    <path d="M4 22h16"/>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                </svg>
+                <span>Leaderboard</span>
+            </button>
+            
+            <button type="button" class="nav-item" data-screen="profileScreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profile</span>
+            </button>
+        </nav>
+    </section>
+
+        <!-- NORMAL QUIZ: PLAYER SETUP SCREEN -->
+    <section id="playerSetupScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="sub-topbar">
+                <button type="button" class="back-btn" data-target="gameModeScreen">‹ Back</button>
+            </header>
+
+            <div class="page-intro">
+                <h1>Make it your quest</h1>
+                <p class="subtitle">Choose how you want to play.</p>
+            </div>
+
+            <div class="setup-group">
+                <span class="setup-label">Player name</span>
+                <div class="player-pill">
+                    <span class="setup-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </span>
+                    <strong id="setupPlayerName">Player</strong>
+                </div>
+            </div>
+
+            <div class="setup-group">
+                <span class="setup-label">Game mode</span>
+                <div class="two-col-grid">
+                    <button type="button" class="choice-card selected" data-submode="Classic">
+                        <div class="choice-copy">
+                            <strong>Classic</strong>
+                            <small>Play at your pace</small>
+                        </div>
+                        <span class="check-circle" aria-hidden="true">✓</span>
+                    </button>
+                    <button type="button" class="choice-card" data-submode="Timed">
+                        <div class="choice-copy">
+                            <strong>Timed</strong>
+                            <small>Race the clock</small>
+                        </div>
+                        <span class="check-circle" aria-hidden="true">✓</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setup-group">
+                <div class="section-row">
+                    <span class="setup-label">Quiz category</span>
+                    <span class="section-meta">Choose one</span>
+                </div>
+                <div id="setupCategoryGrid" class="two-col-grid">
+                    <button type="button" class="choice-card compact-choice" data-setup-category="Programming">
+                        <span>Programming</span>
+                        <span class="check-circle" aria-hidden="true">✓</span>
+                    </button>
+                    <button type="button" class="choice-card compact-choice" data-setup-category="Information Technology">
+                        <span>Information Technology</span>
+                        <span class="check-circle" aria-hidden="true">✓</span>
+                    </button>
+                    <button type="button" class="choice-card compact-choice" data-setup-category="Mathematics">
+                        <span>Mathematics</span>
+                        <span class="check-circle" aria-hidden="true">✓</span>
+                    </button>
+                    <button type="button" class="choice-card compact-choice" data-setup-category="Science">
+                        <span>Science</span>
+                        <span class="check-circle" aria-hidden="true">✓</span>
+                    </button>
+                    <button type="button" class="choice-card compact-choice" data-setup-category="General Knowledge">
+                        <span>General Knowledge</span>
+                        <span class="check-circle" aria-hidden="true">✓</span>
+                    </button>
+                    <button type="button" class="choice-card compact-choice" data-setup-category="English">
+                        <span>English</span>
+                        <span class="check-circle" aria-hidden="true">✓</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setup-group">
+                <span class="setup-label">Difficulty</span>
+                <div class="three-col-grid">
+                    <button type="button" class="pill-choice" data-difficulty="Easy">Easy</button>
+                    <button type="button" class="pill-choice selected" data-difficulty="Medium">✓ Medium</button>
+                    <button type="button" class="pill-choice" data-difficulty="Hard">Hard</button>
+                </div>
+            </div>
+
+            <div class="sticky-bottom-cta">
+                <button type="button" id="startQuizBtn" class="btn btn-primary full-width">Start quiz →</button>
+                <p id="setupSummaryText" class="cta-caption">Classic · Programming · Medium</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NORMAL QUIZ GAMEPLAY SCREEN -->
+    <section id="quizScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="quiz-topbar">
+                <strong class="quiz-screen-title">Normal quiz</strong>
+                <button type="button" id="exitQuizBtn" class="close-x-btn" aria-label="Exit quiz">✕</button>
+            </header>
+
+            <div class="quiz-meta-row">
+                <span id="questionCounter" class="meta-strong">Question 1 of 10</span>
+                <span id="currentQuizScore" class="score-gold">0 pts</span>
+            </div>
+
+            <div class="quiz-progress-track">
+                <div id="quizProgress" class="quiz-progress-fill"></div>
+            </div>
+
+            <div class="quiz-submeta-row">
+                <span id="answeredCounter">0 of 10 answered</span>
+                <span id="timerStatusText" class="timer-pill">⏱ 30s left / 30s</span>
+            </div>
+
+            <p id="quizTagLabel" class="quiz-tag">PROGRAMMING · MEDIUM</p>
+            <h2 id="questionText" class="quiz-question-text">Question appears here.</h2>
+
+            <div id="answerOptions" class="answer-options"></div>
+
+            <div id="quizFeedbackCard" class="feedback-card info">
+                <div class="feedback-top">
+                    <strong id="feedbackTitle">ⓘ Every answer counts</strong>
+                    <span id="feedbackPoints" class="feedback-pts"></span>
+                </div>
+                <p id="feedbackBody" class="feedback-body">
+                    Earn 100 points for each correct answer. Choose one answer, then submit it below.
+                </p>
+            </div>
+
+             <div class="quiz-actions-area">
+                <div class="two-col-grid">
+                    <button type="button" id="submitAnswerBtn" class="btn btn-surface" disabled>Submit</button>
+                    <button type="button" id="nextQuestionBtn" class="btn btn-primary" disabled>Next →</button>
+                </div>
+                <p id="quizActionHint" class="cta-caption">Select an answer to continue.</p>
+            </div>
+                
+                
+        </div>
+    </section>
+
+    <!-- NORMAL QUIZ RESULTS SCREEN -->
+    <section id="resultsScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="quiz-topbar">
+                <strong class="quiz-screen-title">Quiz results</strong>
+                <button type="button" id="resultsCloseBtn" class="close-x-btn" aria-label="Back to home">✕</button>
+            </header>
+
+            <div class="page-intro compact-intro">
+                <h1>Quest complete!</h1>
+                <p id="resultsMetaSubtitle" class="subtitle">Programming · Medium · Normal mode</p>
+            </div>
+
+            <div class="surface-card final-score-card">
+                <span class="eyebrow-muted">YOUR FINAL SCORE</span>
+                <div id="finalScore" class="big-gold-score">0 pts</div>
+                <p id="finalScoreBreakdown" class="subtitle">0 correct answers × 100 points</p>
+                <small id="finalCompletionText" class="dim-note">10 of 10 questions completed</small>
+            </div>
+
+            <h2 class="section-mini-title">Your performance</h2>
+            <div class="three-col-grid performance-grid">
+                <div class="perf-card">
+                    <strong id="correctAnswers">0</strong>
+                    <span>Correct</span>
+                </div>
+                <div class="perf-card">
+                    <strong id="wrongAnswers">0</strong>
+                    <span>Incorrect</span>
+                </div>
+                <div class="perf-card">
+                    <strong id="timedOutAnswers">0</strong>
+                    <span>Timed-out</span>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <strong id="resultAdviceTitle">Keep your knowledge growing</strong>
+                <p id="resultMessage" class="subtitle"></p>
+            </div>
+
+            <div class="sticky-bottom-cta results-cta-stack">
+                <button type="button" id="reviewAnswersBtn" class="btn btn-primary full-width">Review answers</button>
+                <button type="button" id="playAgainBtn" class="btn btn-outline full-width">Play again</button>
+                <button type="button" id="resultsHomeBtn" class="link-btn center-link">Back to home</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEW ANSWERS SCREEN -->
+    <section id="reviewAnswersScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="sub-topbar">
+                <button type="button" class="back-btn" data-target="resultsScreen">‹ Back to results</button>
+            </header>
+            <div class="page-intro">
+                <h1>Review answers</h1>
+                <p id="reviewMetaText" class="subtitle">See each question, your pick, and the explanation.</p>
+            </div>
+            <div id="reviewList" class="review-list"></div>
+            <div class="sticky-bottom-cta results-cta-stack">
+                <button type="button" id="reviewHomeBtn" class="btn btn-primary full-width">Back to home</button>
+            </div>
+        </div>
+    </section>
+
+        <!-- BATTLE QUIZ: SETUP SCREEN -->
+    <section id="battleSetupScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="quiz-topbar">
+                <strong class="quiz-screen-title">Battle setup</strong>
+                <button type="button" class="close-x-btn back-btn" data-target="gameModeScreen" aria-label="Back">✕</button>
+            </header>
+
+            <div class="page-intro compact-intro">
+                <h1>A little friendly rivalry</h1>
+                <p class="subtitle">Two players. One device. The same 10 questions.</p>
+            </div>
+
+            <div class="setup-group">
+                <label class="setup-label" for="battlePlayer1Input">Player 1</label>
+                <input type="text" id="battlePlayer1Input" class="text-input battle-input" maxlength="16" placeholder="Enter Player 1 name">
+            </div>
+
+            <div class="setup-group">
+                <label class="setup-label" for="battlePlayer2Input">Player 2</label>
+                <input type="text" id="battlePlayer2Input" class="text-input battle-input" maxlength="16" placeholder="Enter Player 2 name">
+            </div>
+
+            <div class="two-col-grid setup-group">
+                <div>
+                    <label class="setup-label" for="battleCategorySelect">Quiz category</label>
+                    <select id="battleCategorySelect" class="select-input">
+                        <option value="Programming">Programming</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Science">Science</option>
+                        <option value="General Knowledge">General Knowledge</option>
+                        <option value="English">English</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="setup-label" for="battleDifficultySelect">Difficulty</label>
+                    <select id="battleDifficultySelect" class="select-input">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="info-outline-card">
+                <strong>How battle works</strong>
+                <p class="subtitle">
+                    Take turns on each question, passing the device between players. Answers stay hidden until both have played.
+                </p>
+            </div>
+
+            <div class="rules-summary-card">
+                <div><span>10 rounds</span><span>Highest score wins</span></div>
+                <div><span>100 pts per correct</span><span>Equal scores = a draw</span></div>
+            </div>
+
+            <p id="battleSetupMessage" class="form-message" aria-live="polite"></p>
+
+            <div class="sticky-bottom-cta">
+                <button type="button" id="startBattleBtn" class="btn btn-primary full-width">Start battle</button>
+                <p id="battleFirstHint" class="cta-caption">Player 1 goes first · No timer</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BATTLE QUIZ: ACTIVE QUESTION SCREEN -->
+    <section id="battleScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="quiz-topbar">
+                <strong class="quiz-screen-title">Battle quiz</strong>
+                <button type="button" id="exitBattleBtn" class="close-x-btn" aria-label="Exit battle">✕</button>
+            </header>
+
+            <div class="two-col-grid battle-scoreboard">
+                <div id="battleP1Card" class="score-mini-card active-turn">
+                    <small id="battleP1Tag">PLAYER 1</small>
+                    <strong id="battleP1Score">0 pts</strong>
+                </div>
+                <div id="battleP2Card" class="score-mini-card">
+                    <small id="battleP2Tag">PLAYER 2</small>
+                    <strong id="battleP2Score">0 pts</strong>
+                </div>
+            </div>
+
+            <div class="quiz-submeta-row battle-round-row">
+                <span id="battleRoundCounter" class="meta-strong">Round 1 of 10</span>
+                <span id="battleTurnLabel">Player 1's turn</span>
+            </div>
+
+            <div class="quiz-progress-track">
+                <div id="battleProgress" class="quiz-progress-fill"></div>
+            </div>
+
+            <p id="battleTagLabel" class="quiz-tag">PROGRAMMING · MEDIUM</p>
+            <h2 id="battleQuestionText" class="quiz-question-text">Question appears here.</h2>
+
+            <div id="battleAnswerOptions" class="answer-options"></div>
+
+            <p id="battlePrivacyNote" class="privacy-note">
+                Your answer stays private until Player 2 has answered.
+            </p>
+
+            <div class="sticky-bottom-cta">
+                <button type="button" id="lockBattleAnswerBtn" class="btn btn-primary full-width" disabled>Lock answer</button>
+                <p id="battleActionHint" class="cta-caption">Select an answer to continue.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BATTLE QUIZ: PASS-THE-DEVICE HANDOFF SCREEN -->
+    <section id="battleHandoffScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="quiz-topbar">
+                <strong class="quiz-screen-title">Battle quiz</strong>
+                <button type="button" id="exitBattleHandoffBtn" class="close-x-btn" aria-label="Exit battle">✕</button>
+            </header>
+
+            <div class="page-intro compact-intro">
+                <h1 id="handoffTitle">Over to you, Player 2</h1>
+                <p id="handoffSubtitle" class="subtitle">Round 1 of 10 · Player 1's answer is locked.</p>
+            </div>
+
+            <div class="surface-card handoff-hero-card">
+                <span id="handoffPlayerTag" class="eyebrow-muted">PLAYER 2</span>
+                <h2 id="handoffTurnHeading">Player 2's turn</h2>
+                <p id="handoffPassDesc" class="subtitle">Pass the device to Player 2 before continuing.</p>
+                <small class="dim-note">Question and answers are hidden.</small>
+            </div>
+
+            <div class="two-col-grid battle-scoreboard">
+                <div class="score-mini-card">
+                    <small id="handoffP1Tag">PLAYER 1</small>
+                    <strong id="handoffP1Score">0 pts</strong>
+                </div>
+                <div class="score-mini-card active-turn">
+                    <small id="handoffP2Tag">PLAYER 2</small>
+                    <strong id="handoffP2Score">0 pts</strong>
+                </div>
+            </div>
+
+            <div class="info-outline-card">
+                <strong>No peeking</strong>
+                <p id="handoffNoPeekBody" class="subtitle">
+                    Player 2 will answer the same question. The correct answer and updated scores appear only after both turns.
+                </p>
+            </div>
+
+            <div class="sticky-bottom-cta">
+                <button type="button" id="showP2QuestionBtn" class="btn btn-primary full-width">
+                    I'm Player 2 · Show question
+                </button>
+                <p id="handoffFooterHint" class="cta-caption">Only Player 2 should tap to continue</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BATTLE QUIZ: ROUND RESULTS SCREEN -->
+    <section id="battleRoundResultScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="quiz-topbar">
+                <strong class="quiz-screen-title">Battle quiz</strong>
+                <button type="button" id="exitBattleRoundBtn" class="close-x-btn" aria-label="Exit battle">✕</button>
+            </header>
+
+            <div class="page-intro compact-intro">
+                <h1 id="roundResultHeadline">Player 1 takes the lead</h1>
+                <p id="roundResultSubtitle" class="subtitle">Round 1 complete · 9 rounds to go</p>
+            </div>
+
+            <div class="two-col-grid battle-scoreboard">
+                <div class="score-mini-card">
+                    <small id="roundP1Tag">PLAYER 1</small>
+                    <strong id="roundP1Score" class="score-gold">0 pts</strong>
+                </div>
+                <div class="score-mini-card">
+                    <small id="roundP2Tag">PLAYER 2</small>
+                    <strong id="roundP2Score" class="score-gold">0 pts</strong>
+                </div>
+            </div>
+
+            <div class="surface-card correct-answer-box">
+                <span class="eyebrow-muted">CORRECT ANSWER</span>
+                <strong id="roundCorrectAnswer" class="round-answer-title">B · Queue</strong>
+                <p id="roundExplanation" class="subtitle"></p>
+            </div>
+
+            <div id="roundP1Card" class="player-round-card">
+                <strong id="roundP1Pick">Player 1 · A · Stack</strong>
+                <small id="roundP1Status">Incorrect · +0 pts</small>
+            </div>
+
+            <div id="roundP2Card" class="player-round-card">
+                <strong id="roundP2Pick">Player 2 · B · Queue</strong>
+                <small id="roundP2Status">Correct · +100 pts</small>
+            </div>
+
+            <div class="info-outline-card">
+                <strong id="roundNextTitle">Next up: Player 1</strong>
+                <p id="roundNextBody" class="subtitle"></p>
+            </div>
+
+            <div class="sticky-bottom-cta">
+                <button type="button" id="nextBattleRoundBtn" class="btn btn-primary full-width">Next round</button>
+                <p class="cta-caption">Scores carry over to the next round</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BATTLE QUIZ: FINAL RESULTS SCREEN -->
+    <section id="battleResultsScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="quiz-topbar">
+                <strong class="quiz-screen-title">Battle results</strong>
+                <button type="button" id="battleResultsCloseBtn" class="close-x-btn" aria-label="Back to home">✕</button>
+            </header>
+
+            <div class="page-intro compact-intro">
+                <h1 id="battleFinalHeadline">Player 1 wins!</h1>
+                <p id="battleFinalSubtitle" class="subtitle">10 rounds complete · Programming · Medium</p>
+            </div>
+
+            <div class="surface-card final-score-card">
+                <span id="battleHeroEyebrow" class="eyebrow-muted">BATTLE WINNER</span>
+                <div id="battleHeroTitle" class="battle-hero-name">Player 1</div>
+                <p id="battleHeroStat" class="subtitle"></p>
+                <small id="battleHeroDetail" class="dim-note"></small>
+            </div>
+
+            <h2 class="section-mini-title">Final scores</h2>
+            <div class="battle-final-list">
+                <div class="history-card">
+                    <div>
+                        <strong id="battleFinalP1Name">Player 1</strong>
+                        <small id="battleFinalP1Record">0 correct · 0 incorrect</small>
+                    </div>
+                    <div class="battle-final-right">
+                        <span id="battleFinalP1Score" class="history-score-pill">0 pts</span>
+                        <small>of 1,000 pts</small>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <div>
+                        <strong id="battleFinalP2Name">Player 2</strong>
+                        <small id="battleFinalP2Record">0 correct · 0 incorrect</small>
+                    </div>
+                    <div class="battle-final-right">
+                        <span id="battleFinalP2Score" class="history-score-pill">0 pts</span>
+                        <small>of 1,000 pts</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <strong id="battleSummaryTitle">A well-earned win</strong>
+                <p id="battleSummaryBody" class="subtitle"></p>
+            </div>
+
+            <div class="sticky-bottom-cta results-cta-stack">
+                <button type="button" id="battlePlayAgainBtn" class="btn btn-primary full-width">Play again</button>
+                <button type="button" id="battleResultsHomeBtn" class="link-btn center-link">Back to Home</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GAME MODE SCREEN -->
+    <section id="gameModeScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="sub-topbar">
+                <button type="button" class="back-btn" data-target="homeScreen">‹ Back</button>
+            </header>
+
+            <div class="page-intro">
+                <h1>How will you play?</h1>
+                <p class="subtitle">Pick the challenge that feels right today.</p>
+            </div>
+
+            <div class="mode-list">
+                <button type="button" class="mode-option-card selected" data-mode="normal">
+                    <span class="mode-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </span>
+                    <span class="mode-copy">
+                        <strong>Normal Quiz</strong>
+                        <span class="mode-desc">Single-player quiz with points and a timer.</span>
+                        <small class="mode-meta">10 questions · Play solo</small>
+                    </span>
+                    <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" class="mode-option-card" data-mode="battle">
+                    <span class="mode-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
+                            <line x1="13" y1="19" x2="19" y2="13"/>
+                            <line x1="16" y1="16" x2="20" y2="20"/>
+                            <polyline points="9.5 17.5 21 6 21 3 18 3 6.5 14.5"/>
+                            <line x1="11" y1="19" x2="5" y2="13"/>
+                            <line x1="8" y1="16" x2="4" y2="20"/>
+                        </svg>
+                    </span>
+                    <span class="mode-copy">
+                        <strong>Battle Quiz</strong>
+                        <span class="mode-desc">Two players compete using the same mobile device.</span>
+                        <small class="mode-meta">2 players · Pass &amp; play</small>
+                    </span>
+                    <span class="radio-dot" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <p id="modeMessage" class="form-message" aria-live="polite"></p>
+
+            <div class="sticky-bottom-cta">
+                <button type="button" id="continueModeBtn" class="btn btn-primary full-width">Continue →</button>
+                <p id="selectedModeLabel" class="cta-caption">Normal Quiz</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="leaderboardScreen" class="screen dashboard-screen">
+        <div class="page-shell">
+            <div class="page-intro compact-intro">
+                <h1>The quest leaders</h1>
+                <p class="subtitle">Big curiosity. Brilliant scores.</p>
+            </div>
+
+            <div class="auth-tabs leaderboard-tabs" role="tablist">
+                <button type="button" class="auth-tab active" data-lb-filter="all">All time</button>
+                <button type="button" class="auth-tab" data-lb-filter="week">This week</button>
+            </div>
+
+            <div id="leaderboardPodium" class="podium-grid"></div>
+
+            <div class="lb-table-head">
+                <span>PLAYER / RANK</span>
+                <span>BEST SCORE</span>
+            </div>
+
+            <div id="leaderboardList" class="leaderboard-list"></div>
+
+            <p class="cta-caption">Ranked by highest score, then games played.</p>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Main navigation">
+            <button type="button" class="nav-item" data-screen="homeScreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>Home</span>
+            </button>
+            <button type="button" class="nav-item active" data-screen="leaderboardScreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                    <path d="M4 22h16"/>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                </svg>
+                <span>Leaderboard</span>
+            </button>
+            <button type="button" class="nav-item" data-screen="profileScreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profile</span>
+            </button>
+        </nav>
+    </section>
+
+    <!-- PROFILE SCREEN -->
+    <section id="profileScreen" class="screen dashboard-screen">
+        <div class="page-shell">
+            <div class="page-intro compact-intro">
+                <h1>Your profile</h1>
+            </div>
+
+            <div class="profile-hero">
+                <div class="profile-avatar-square" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <h2 id="profileUsernamePreview">Player</h2>
+                <p id="profileTaglineText" class="subtitle">Curious mind. Growing every day.</p>
+                <button type="button" id="editProfileBtn" class="edit-pill-btn">✎ Edit profile</button>
+            </div>
+
+            <div class="three-col-grid profile-stats-grid">
+                <div class="perf-card">
+                    <strong id="profileGames">0</strong>
+                    <span>Games played</span>
+                </div>
+                <div class="perf-card">
+                    <strong id="profileHighestScore">0</strong>
+                    <span>Highest score</span>
+                </div>
+                <div class="perf-card">
+                    <strong id="profileTotalScore">0</strong>
+                    <span>Total points</span>
+                </div>
+            </div>
+
+            <div class="section-row">
+                <h2>Achievements</h2>
+                <button type="button" id="viewAllAchievementsBtn" class="text-link-muted">View all</button>
+            </div>
+
+            <div id="profileAchievementsPreview" class="two-col-grid setup-group"></div>
+            <div id="profileNextAchievement" class="info-outline-card"></div>
+
+            <button type="button" id="profileLogoutBtn" class="btn btn-outline full-width" style="margin-top: 12px;">
+                Log out
+            </button>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Main navigation">
+            <button type="button" class="nav-item" data-screen="homeScreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>Home</span>
+            </button>
+            <button type="button" class="nav-item" data-screen="leaderboardScreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                    <path d="M4 22h16"/>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                </svg>
+                <span>Leaderboard</span>
+            </button>
+            <button type="button" class="nav-item active" data-screen="profileScreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profile</span>
+            </button>
+        </nav>
+    </section>
+
+    <!-- ACHIEVEMENTS SCREEN -->
+    <section id="achievementsScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="sub-topbar">
+                <button type="button" class="back-btn" data-target="profileScreen">‹ Achievements</button>
+            </header>
+
+            <div class="page-intro compact-intro">
+                <h1>Small wins. Big progress.</h1>
+                <p class="subtitle">Collect milestones as you learn and play.</p>
+            </div>
+
+            <div class="surface-card setup-group">
+                <strong id="achievementsCounterText" style="display:block; margin-bottom: 10px;">0 of 5 unlocked</strong>
+                <div class="quiz-progress-track" style="margin-bottom:0;">
+                    <div id="achievementsProgressBar" class="quiz-progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="achievementsFullList" class="achievements-list"></div>
+        </div>
+    </section>
+
+    <!-- SETTINGS SCREEN -->
+    <section id="settingsScreen" class="screen sub-screen">
+        <div class="page-shell narrow-shell">
+            <header class="sub-topbar">
+                <button type="button" class="back-btn" data-target="homeScreen">‹ Settings</button>
+            </header>
+
+            <div class="page-intro">
+                <h1>Make it feel like you.</h1>
+                <p class="subtitle">Your quest, your preferences.</p>
+            </div>
+
+            <span class="eyebrow-muted">PLAY &amp; APPEARANCE</span>
+
+            <div class="settings-toggle-card">
+                <div class="settings-copy">
+                    <strong>Sound effects</strong>
+                    <small id="soundStatusDesc">On · Feedback and button sounds</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="soundToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="settings-toggle-card">
+                <div class="settings-copy">
+                    <strong>Background music</strong>
+                    <small id="musicStatusDesc">Off · Play without background music</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="musicToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="settings-toggle-card" style="margin-bottom: 22px;">
+                <div class="settings-copy">
+                    <strong>Dark mode</strong>
+                    <small id="darkModeStatusDesc">On · Deep purple night appearance</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="darkModeToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <span class="eyebrow-muted">YOUR PROGRESS</span>
+
+            <button type="button" id="resetProgressBtn" class="reset-danger-card">
+                <div>
+                    <strong>Reset game progress</strong>
+                    <small>Clear scores, history, and achievements.</small>
+                </div>
+                <span>›</span>
+            </button>
+            <p class="cta-caption" style="text-align:left; margin: 6px 0 18px;">
+                You'll be asked to confirm before anything is reset.
+            </p>
+
+            <div class="about-green-card">
+                <strong>About QuizQuest</strong>
+                <p>
+                    A little learning. A new challenge. Explore subjects, test your knowledge,
+                    and turn curiosity into progress.
+                </p>
+                <small>QuizQuest · Version 1.0.0</small>
+            </div>
+
+            <button type="button" id="settingsLogoutBtn" class="btn btn-outline full-width" style="margin-top: 18px;">
+                Log out
+            </button>
+        </div>
+    </section>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="editProfileModal" class="modal-backdrop" hidden>
+        <div class="surface-card modal-card" role="dialog" aria-modal="true" aria-labelledby="editProfileHeading">
+            <h2 id="editProfileHeading" style="margin-bottom: 14px;">Edit profile</h2>
+            <form id="editProfileForm" novalidate>
+                <label class="field-label" for="editUsernameInput">Username</label>
+                <input type="text" id="editUsernameInput" class="text-input" minlength="3" maxlength="16" required>
+
+                <label class="field-label" for="editTaglineInput" style="margin-top: 12px;">Bio / Tagline</label>
+                <input type="text" id="editTaglineInput" class="text-input" maxlength="60" placeholder="Curious mind. Growing every day.">
+
+                <p id="editProfileMessage" class="form-message" aria-live="polite"></p>
+                <div class="two-col-grid">
+                    <button type="button" id="cancelEditProfileBtn" class="btn btn-outline">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+</main>
+
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+<!-- QUIZQUEST SCRIPTS -->
+<script src="js/storage.js"></script>
+<script src="data/questions.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/app.js"></script>
+
+<!-- REGISTER QUIZQUEST SERVICE WORKER -->
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js")
+                .then(registration => {
+                    console.log("QuizQuest Service Worker registered:", registration.scope);
+                })
+                .catch(error => {
+                    console.error("Service Worker registration failed:", error);
+                });
+        });
+    }
+</script>
+
+</body>
+</html>
